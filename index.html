@@ -16,230 +16,51 @@
             --bought-badge: #34c759;
             --border-radius: 16px;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.5;
-            padding: 2rem 1rem;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        header h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        header p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Filter-Buttons */
-        .filters {
-            display: flex;
-            justify-content: center;
-            gap: 0.75rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            background: var(--card-bg);
-            border: 1px solid #d1d1d6;
-            padding: 0.5rem 1.2rem;
-            border-radius: 999px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-
-        .filter-btn.active {
-            background: var(--text);
-            color: #fff;
-            border-color: var(--text);
-        }
-
-        /* Grid für die Karten */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border-radius: var(--border-radius);
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            position: relative;
-        }
-
-        .card:not(.is-bought):hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-        }
-
-        /* Bildbereich */
-        .card-image-wrapper {
-            position: relative;
-            width: 100%;
-            height: 220px;
-            background: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            border-bottom: 1px solid #f0f0f0;
-        }
-
-        .card-image-wrapper img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            transition: filter 0.3s, opacity 0.3s;
-        }
-
-        /* Status-Badge "Bereits gekauft" */
-        .bought-badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: var(--bought-badge);
-            color: white;
-            font-size: 0.8rem;
-            font-weight: 700;
-            padding: 0.35rem 0.75rem;
-            border-radius: 999px;
-            box-shadow: 0 2px 8px rgba(52, 199, 89, 0.4);
-            display: none;
-            z-index: 2;
-        }
-
-        .card.is-bought .bought-badge {
-            display: block;
-        }
-
-        .card.is-bought .card-image-wrapper img {
-            filter: grayscale(100%);
-            opacity: 0.45;
-        }
-
-        .card.is-bought .card-title {
-            text-decoration: line-through;
-            color: var(--text-muted);
-        }
-
-        /* Karteninhalt */
-        .card-body {
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .card-title {
-            font-size: 1.15rem;
-            font-weight: 600;
-            margin-bottom: 0.4rem;
-        }
-
-        .card-variation {
-            display: inline-block;
-            background: #f0f0f5;
-            color: #3a3a3c;
-            font-size: 0.82rem;
-            font-weight: 500;
-            padding: 0.25rem 0.6rem;
-            border-radius: 6px;
-            margin-bottom: 0.75rem;
-            align-self: flex-start;
-        }
-
-        .card-note {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-            flex-grow: 1;
-        }
-
-        .card-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-top: auto;
-            padding-top: 1rem;
-            border-top: 1px solid #f0f0f0;
-            gap: 0.75rem;
-        }
-
-        .price {
-            font-weight: 700;
-            font-size: 1.1rem;
-        }
-
-        .actions {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .btn {
-            text-decoration: none;
-            padding: 0.55rem 1rem;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            cursor: pointer;
-            border: none;
-            transition: background 0.2s;
-            text-align: center;
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: var(--accent-hover);
-        }
-
-        .btn-disabled {
-            background: var(--bought-bg);
-            color: var(--text-muted);
-            cursor: not-allowed;
-            pointer-events: none;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 4rem;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.5; padding: 2rem 1rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 2.5rem; }
+        header h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+        header p { color: var(--text-muted); font-size: 1.05rem; max-width: 620px; margin: 0 auto; }
+        .legend { display: flex; justify-content: center; gap: 1.25rem; margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); flex-wrap: wrap; }
+        .filters { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .filter-btn { background: var(--card-bg); border: 1px solid #d1d1d6; padding: 0.5rem 1.2rem; border-radius: 999px; cursor: pointer; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
+        .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.5rem; }
+        .card { background: var(--card-bg); border-radius: var(--border-radius); overflow: hidden; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; position: relative; }
+        .card:not(.is-bought):hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08); }
+        .card-image-wrapper { position: relative; width: 100%; height: 220px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 1rem; border-bottom: 1px solid #f0f0f0; }
+        .card-image-wrapper img { max-width: 100%; max-height: 100%; object-fit: contain; transition: filter 0.3s, opacity 0.3s; }
+        .prio-emoji { position: absolute; top: 12px; left: 12px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(4px); border: 1px solid #e5e5ea; font-size: 1.25rem; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 2; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); cursor: default; }
+        .card.is-bought .prio-emoji { opacity: 0.45; }
+        .bought-badge { position: absolute; top: 12px; right: 12px; background: var(--bought-badge); color: white; font-size: 0.8rem; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 999px; box-shadow: 0 2px 8px rgba(52, 199, 89, 0.4); display: none; z-index: 2; max-width: 75%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .card.is-bought .bought-badge { display: block; }
+        .card.is-bought .card-image-wrapper img { filter: grayscale(100%); opacity: 0.45; }
+        .card.is-bought .card-title { text-decoration: line-through; color: var(--text-muted); }
+        .card-body { padding: 1.25rem; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-title { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.4rem; }
+        .card-variation { display: inline-block; background: #f0f0f5; color: #3a3a3c; font-size: 0.82rem; font-weight: 500; padding: 0.25rem 0.6rem; border-radius: 6px; margin-bottom: 0.75rem; align-self: flex-start; }
+        .card-note { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; flex-grow: 1; }
+        .card-footer { display: flex; flex-direction: column; gap: 0.75rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid #f0f0f0; }
+        .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+        .price { font-weight: 700; font-size: 1.1rem; }
+        .btn { text-decoration: none; padding: 0.55rem 0.95rem; border-radius: 8px; font-size: 0.86rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; text-align: center; display: inline-block; }
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-reserve { background: #f2f2f7; color: var(--text); width: 100%; border: 1px solid #d1d1d6; }
+        .btn-reserve:hover { background: #e5e5ea; }
+        .bought-info-bar { display: flex; align-items: center; justify-content: space-between; background: #f2f2f7; padding: 0.5rem 0.75rem; border-radius: 8px; font-size: 0.84rem; color: var(--text-muted); }
+        .undo-link { background: none; border: none; color: var(--accent); font-size: 0.8rem; cursor: pointer; text-decoration: underline; }
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 100; }
+        .modal-backdrop.open { display: flex; }
+        .modal { background: #fff; border-radius: 16px; padding: 1.5rem; max-width: 400px; width: 100%; box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2); }
+        .modal h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+        .modal p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; }
+        .modal input { width: 100%; padding: 0.7rem 0.9rem; border: 1px solid #d1d1d6; border-radius: 10px; font-size: 1rem; margin-bottom: 1rem; }
+        .modal input:focus { outline: none; border-color: var(--accent); }
+        .modal-actions { display: flex; gap: 0.6rem; justify-content: flex-end; }
+        .btn-cancel { background: #f2f2f7; color: var(--text); }
+        footer { text-align: center; margin-top: 4rem; font-size: 0.8rem; color: var(--text-muted); }
     </style>
 </head>
 <body>
@@ -247,12 +68,18 @@
 <div class="container">
     <header>
         <h1>🎂 Meine Geburtstagswunschliste</h1>
-        <p>Falls ihr noch eine Kleinigkeit sucht – hier sind ein paar Dinge, über die ich mich riesig freuen würde. Gebt mir kurz Bescheid, wenn ihr etwas besorgt habt, damit ich es hier abhaken kann!</p>
+        <p>Falls ihr noch eine Kleinigkeit sucht – hier sind ein paar Dinge, über die ich mich riesig freuen würde. Markiert euren Wunsch gerne direkt hier, damit nichts doppelt gekauft wird (euer Name wird anonymisiert angezeigt)!</p>
+        <div class="legend">
+            <span>😊 Hätte ich gerne</span>
+            <span>😍 Hätte ich sehr gerne</span>
+            <span>🔥 Unabdinglich</span>
+        </div>
     </header>
 
     <div class="filters">
         <button class="filter-btn active" onclick="filterItems('all', this)">Alle Wünsche</button>
         <button class="filter-btn" onclick="filterItems('available', this)">Noch verfügbar</button>
+        <button class="filter-btn" onclick="filterItems('high', this)">🔥 Unabdinglich</button>
         <button class="filter-btn" onclick="filterItems('bought', this)">Bereits gekauft</button>
     </div>
 
@@ -263,203 +90,144 @@
     </footer>
 </div>
 
+<div class="modal-backdrop" id="reserve-modal">
+    <div class="modal">
+        <h3>Geschenk reservieren</h3>
+        <p id="modal-product-name">Trage deinen Namen ein (wird auf der Seite z. B. als „J***s“ angezeigt):</p>
+        <input type="text" id="buyer-name-input" placeholder="Dein Name (z. B. Jonas)" maxlength="35">
+        <div class="modal-actions">
+            <button class="btn btn-cancel" onclick="closeModal()">Abbrechen</button>
+            <button class="btn btn-primary" id="confirm-reserve-btn" onclick="confirmReservation()">Als gekauft speichern</button>
+        </div>
+    </div>
+</div>
+
 <script>
-    // ==========================================
-    // HIER DEINE 15 WÜNSCHE EINTRAGEN & VERWALTEN:
-    // ==========================================
+    // 1. JSONBIN ZUGANGSDATEN (BEREITS EINGETRAGEN):
+    const JSONBIN_BIN_ID = "6b08943b1b390e1b5599b077";
+    const JSONBIN_API_KEY = "$2a$10$8P02JdLP5j7eQedKKBduKepUDkgH.dIit5y/vfI1E.I4VMKcAk9eW";
+
+    // 2. DEINE 15 WÜNSCHE EINTRAGEN:
+    // Priority: "low" = 😊 | "medium" = 😍 | "high" = 🔥 | "" = Kein Emoji
     const wishlist = [
-        // --- WUNSCH 1 ---
-        {
-            title: "Produktname 1",
-            variation: "Variation (z. B. Farbe/Größe)",
-            price: "ca. 00 €",
-            note: "Kurze Beschreibung oder Hinweis.",
-            image: "https://HIER-BILD-URL-EINFUEGEN.jpg",
-            link: "https://HIER-REFERRAL-LINK-EINFUEGEN",
-            bought: false
-        },
-        // --- WUNSCH 2 ---
-        {
-            title: "Produktname 2",
-            variation: "",
-            price: "ca. 00 €",
-            note: "Kurze Beschreibung oder Hinweis.",
-            image: "https://HIER-BILD-URL-EINFUEGEN.jpg",
-            link: "https://HIER-REFERRAL-LINK-EINFUEGEN",
-            bought: false
-        },
-        // --- WUNSCH 3 ---
-        {
-            title: "Produktname 3",
-            variation: "",
-            price: "ca. 00 €",
-            note: "Kurze Beschreibung oder Hinweis.",
-            image: "https://HIER-BILD-URL-EINFUEGEN.jpg",
-            link: "https://HIER-REFERRAL-LINK-EINFUEGEN",
-            bought: false
-        },
-        // --- WUNSCH 4 ---
-        {
-            title: "Produktname 4",
-            variation: "",
-            price: "ca. 00 €",
-            note: "Kurze Beschreibung oder Hinweis.",
-            image: "https://HIER-BILD-URL-EINFUEGEN.jpg",
-            link: "https://HIER-REFERRAL-LINK-EINFUEGEN",
-            bought: false
-        },
-        // --- WUNSCH 5 ---
-        {
-            title: "Produktname 5",
-            variation: "",
-            price: "ca. 00 €",
-            note: "Kurze Beschreibung oder Hinweis.",
-            image: "https://HIER-BILD-URL-EINFUEGEN.jpg",
-            link: "https://HIER-REFERRAL-LINK-EINFUEGEN",
-            bought: false
-        },
-        // --- WUNSCH 6 ---
-        {
-            title: "Produktname 6",
-            variation: "",
-            price: "ca. 00 €",
-            note: "Kurze Beschreibung oder Hinweis.",
-            image: "https://HIER-BILD-URL-EINFUEGEN.jpg",
-            link: "https://HIER-REFERRAL-LINK-EINFUEGEN",
-            bought: false
-        },
-        // --- WUNSCH 7 ---
-        {
-            title: "Produktname 7",
-            variation: "",
-            price: "ca. 00 €",
-            note: "Kurze Beschreibung oder Hinweis.",
-            image: "https://HIER-BILD-URL-EINFUEGEN.jpg",
-            link: "https://HIER-REFERRAL-LINK-EINFUEGEN",
-            bought: false
-        },
-        // --- WUNSCH 8 ---
-        {
-            title: "Produktname 8",
-            variation: "",
-            price: "ca. 00 €",
-            note: "Kurze Beschreibung oder Hinweis.",
-            image: "https://HIER-BILD-URL-EINFUEGEN.jpg",
-            link: "https://HIER-REFERRAL-LINK-EINFUEGEN",
-            bought: false
-        },
-        // --- WUNSCH 9 ---
-        {
-            title: "Produktname 9",
-            variation: "",
-            price: "ca. 00 €",
-            note: "Kurze Beschreibung oder Hinweis.",
-            image: "https://HIER-BILD-URL-EINFUEGEN.jpg",
-            link: "https://HIER-REFERRAL-LINK-EINFUEGEN",
-            bought: false
-        },
-        // --- WUNSCH 10 ---
-        {
-            title: "Produktname 10",
-            variation: "",
-            price: "ca. 00 €",
-            note: "Kurze Beschreibung oder Hinweis.",
-            image: "https://HIER-BILD-URL-EINFUEGEN.jpg",
-            link: "https://HIER-REFERRAL-LINK-EINFUEGEN",
-            bought: false
-        },
-        // --- WUNSCH 11 ---
-        {
-            title: "Produktname 11",
-            variation: "",
-            price: "ca. 00 €",
-            note: "Kurze Beschreibung oder Hinweis.",
-            image: "https://HIER-BILD-URL-EINFUEGEN.jpg",
-            link: "https://HIER-REFERRAL-LINK-EINFUEGEN",
-            bought: false
-        },
-        // --- WUNSCH 12 ---
-        {
-            title: "Produktname 12",
-            variation: "",
-            price: "ca. 00 €",
-            note: "Kurze Beschreibung oder Hinweis.",
-            image: "https://HIER-BILD-URL-EINFUEGEN.jpg",
-            link: "https://HIER-REFERRAL-LINK-EINFUEGEN",
-            bought: false
-        },
-        // --- WUNSCH 13 ---
-        {
-            title: "Produktname 13",
-            variation: "",
-            price: "ca. 00 €",
-            note: "Kurze Beschreibung oder Hinweis.",
-            image: "https://HIER-BILD-URL-EINFUEGEN.jpg",
-            link: "https://HIER-REFERRAL-LINK-EINFUEGEN",
-            bought: false
-        },
-        // --- WUNSCH 14 ---
-        {
-            title: "Produktname 14",
-            variation: "",
-            price: "ca. 00 €",
-            note: "Kurze Beschreibung oder Hinweis.",
-            image: "https://HIER-BILD-URL-EINFUEGEN.jpg",
-            link: "https://HIER-REFERRAL-LINK-EINFUEGEN",
-            bought: false
-        },
-        // --- WUNSCH 15 ---
-        {
-            title: "Produktname 15",
-            variation: "",
-            price: "ca. 00 €",
-            note: "Kurze Beschreibung oder Hinweis.",
-            image: "https://HIER-BILD-URL-EINFUEGEN.jpg",
-            link: "https://HIER-REFERRAL-LINK-EINFUEGEN",
-            bought: false
-        }
+        { id: "w1",  title: "Produktname 1",  variation: "Farbe: Schwarz", priority: "high",   price: "ca. 00 €", note: "Kurze Beschreibung.", image: "https://HIER-BILD-URL.jpg", link: "https://HIER-LINK" },
+        { id: "w2",  title: "Produktname 2",  variation: "",               priority: "medium", price: "ca. 00 €", note: "Kurze Beschreibung.", image: "https://HIER-BILD-URL.jpg", link: "https://HIER-LINK" },
+        { id: "w3",  title: "Produktname 3",  variation: "",               priority: "low",    price: "ca. 00 €", note: "Kurze Beschreibung.", image: "https://HIER-BILD-URL.jpg", link: "https://HIER-LINK" },
+        { id: "w4",  title: "Produktname 4",  variation: "",               priority: "low",    price: "ca. 00 €", note: "Kurze Beschreibung.", image: "https://HIER-BILD-URL.jpg", link: "https://HIER-LINK" },
+        { id: "w5",  title: "Produktname 5",  variation: "",               priority: "low",    price: "ca. 00 €", note: "Kurze Beschreibung.", image: "https://HIER-BILD-URL.jpg", link: "https://HIER-LINK" },
+        { id: "w6",  title: "Produktname 6",  variation: "",               priority: "low",    price: "ca. 00 €", note: "Kurze Beschreibung.", image: "https://HIER-BILD-URL.jpg", link: "https://HIER-LINK" },
+        { id: "w7",  title: "Produktname 7",  variation: "",               priority: "low",    price: "ca. 00 €", note: "Kurze Beschreibung.", image: "https://HIER-BILD-URL.jpg", link: "https://HIER-LINK" },
+        { id: "w8",  title: "Produktname 8",  variation: "",               priority: "low",    price: "ca. 00 €", note: "Kurze Beschreibung.", image: "https://HIER-BILD-URL.jpg", link: "https://HIER-LINK" },
+        { id: "w9",  title: "Produktname 9",  variation: "",               priority: "low",    price: "ca. 00 €", note: "Kurze Beschreibung.", image: "https://HIER-BILD-URL.jpg", link: "https://HIER-LINK" },
+        { id: "w10", title: "Produktname 10", variation: "",               priority: "low",    price: "ca. 00 €", note: "Kurze Beschreibung.", image: "https://HIER-BILD-URL.jpg", link: "https://HIER-LINK" },
+        { id: "w11", title: "Produktname 11", variation: "",               priority: "low",    price: "ca. 00 €", note: "Kurze Beschreibung.", image: "https://HIER-BILD-URL.jpg", link: "https://HIER-LINK" },
+        { id: "w12", title: "Produktname 12", variation: "",               priority: "low",    price: "ca. 00 €", note: "Kurze Beschreibung.", image: "https://HIER-BILD-URL.jpg", link: "https://HIER-LINK" },
+        { id: "w13", title: "Produktname 13", variation: "",               priority: "low",    price: "ca. 00 €", note: "Kurze Beschreibung.", image: "https://HIER-BILD-URL.jpg", link: "https://HIER-LINK" },
+        { id: "w14", title: "Produktname 14", variation: "",               priority: "low",    price: "ca. 00 €", note: "Kurze Beschreibung.", image: "https://HIER-BILD-URL.jpg", link: "https://HIER-LINK" },
+        { id: "w15", title: "Produktname 15", variation: "",               priority: "low",    price: "ca. 00 €", note: "Kurze Beschreibung.", image: "https://HIER-BILD-URL.jpg", link: "https://HIER-LINK" }
     ];
 
-    // ==========================================
-    // LOGIK (Ab hier nichts mehr ändern nötig)
-    // ==========================================
-    const grid = document.getElementById('wishlist-grid');
+    // 3. LIVE-DATENBANK & ANONYMISIERUNG
+    let reservations = {};
+    let currentFilter = 'all';
+    let selectedItemId = null;
 
-    function renderWishlist(filter = 'all') {
+    const priorityMap = {
+        low: { emoji: "😊", title: "Hätte ich gerne" },
+        medium: { emoji: "😍", title: "Hätte ich sehr gerne" },
+        high: { emoji: "🔥", title: "Unabdinglich" }
+    };
+
+    const isConfigured = JSONBIN_BIN_ID !== "DEINE_BIN_ID_HIER_EINFUEGEN" && JSONBIN_API_KEY !== "DEIN_API_KEY_HIER_EINFUEGEN";
+
+    function maskName(name) {
+        const clean = String(name).trim();
+        if (clean.length <= 1) return "*";
+        if (clean.length === 2) return clean[0] + "*";
+        return clean[0] + "*".repeat(clean.length - 2) + clean[clean.length - 1];
+    }
+
+    async function loadReservations() {
+        if (!isConfigured) { renderWishlist(); return; }
+        try {
+            const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
+                headers: { "X-Access-Key": JSONBIN_API_KEY }
+            });
+            const data = await res.json();
+            reservations = data.record || {};
+        } catch (err) {
+            console.error("Fehler beim Laden:", err);
+        }
+        renderWishlist();
+    }
+
+    async function saveReservations() {
+        if (!isConfigured) {
+            alert("Hinweis: JSONBin ID und API-Key fehlen noch im Code.");
+            return;
+        }
+        try {
+            await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Access-Key": JSONBIN_API_KEY
+                },
+                body: JSON.stringify(reservations)
+            });
+        } catch (err) {
+            alert("Fehler beim Speichern. Bitte prüfe deine Internetverbindung.");
+        }
+    }
+
+    function renderWishlist() {
+        const grid = document.getElementById('wishlist-grid');
         grid.innerHTML = '';
 
         const filtered = wishlist.filter(item => {
-            if (filter === 'available') return !item.bought;
-            if (filter === 'bought') return item.bought;
+            const isBought = Boolean(reservations[item.id]);
+            if (currentFilter === 'available') return !isBought;
+            if (currentFilter === 'bought') return isBought;
+            if (currentFilter === 'high') return item.priority === 'high' && !isBought;
             return true;
         });
 
         filtered.forEach(item => {
+            const rawBuyerName = reservations[item.id];
+            const isBought = Boolean(rawBuyerName);
+            const maskedBuyer = isBought ? escapeHTML(maskName(rawBuyerName)) : '';
+
             const card = document.createElement('div');
-            card.className = `card ${item.bought ? 'is-bought' : ''}`;
+            card.className = `card ${isBought ? 'is-bought' : ''}`;
 
-            const variationHTML = item.variation 
-                ? `<span class="card-variation">${item.variation}</span>` 
-                : '';
+            const prioInfo = priorityMap[item.priority];
+            const prioHTML = prioInfo ? `<span class="prio-emoji" title="${prioInfo.title}">${prioInfo.emoji}</span>` : '';
+            const variationHTML = item.variation ? `<span class="card-variation">${escapeHTML(item.variation)}</span>` : '';
+            const productBtnHTML = isBought ? '' : `<a href="${item.link}" target="_blank" rel="noopener noreferrer sponsored" class="btn btn-primary">Zum Produkt ↗</a>`;
 
-            const buttonHTML = item.bought
-                ? `<span class="btn btn-disabled">Schon vergeben</span>`
-                : `<a href="${item.link}" target="_blank" rel="noopener noreferrer sponsored" class="btn btn-primary">Zum Produkt ↗</a>`;
+            const bottomActionHTML = isBought
+                ? `<div class="bought-info-bar">
+                       <span>Besorgt von <strong>${maskedBuyer}</strong></span>
+                       <button class="undo-link" onclick="undoReservation('${item.id}')">Rückgängig</button>
+                   </div>`
+                : `<button class="btn btn-reserve" onclick="openModal('${item.id}', '${escapeHTML(item.title)}')">✓ Als gekauft markieren</button>`;
 
             card.innerHTML = `
                 <div class="card-image-wrapper">
-                    <span class="bought-badge">✓ Bereits gekauft</span>
-                    <img src="${item.image}" alt="${item.title}" loading="lazy">
+                    ${prioHTML}
+                    <span class="bought-badge">✓ Gekauft von ${maskedBuyer}</span>
+                    <img src="${item.image}" alt="${escapeHTML(item.title)}" loading="lazy">
                 </div>
                 <div class="card-body">
-                    <h2 class="card-title">${item.title}</h2>
+                    <h2 class="card-title">${escapeHTML(item.title)}</h2>
                     ${variationHTML}
-                    <p class="card-note">${item.note}</p>
+                    <p class="card-note">${escapeHTML(item.note)}</p>
                     <div class="card-footer">
-                        <span class="price">${item.price}</span>
-                        <div class="actions">
-                            ${buttonHTML}
+                        <div class="footer-top">
+                            <span class="price">${escapeHTML(item.price)}</span>
+                            ${productBtnHTML}
                         </div>
+                        ${bottomActionHTML}
                     </div>
                 </div>
             `;
@@ -467,15 +235,60 @@
         });
     }
 
-    function filterItems(filter, btnElement) {
-        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-        btnElement.classList.add('active');
-        renderWishlist(filter);
+    function openModal(itemId, itemTitle) {
+        selectedItemId = itemId;
+        document.getElementById('modal-product-name').textContent = `Wer besorgt „${itemTitle}“? (Wird z. B. als „J***s“ angezeigt)`;
+        const input = document.getElementById('buyer-name-input');
+        input.value = '';
+        document.getElementById('reserve-modal').classList.add('open');
+        setTimeout(() => input.focus(), 50);
     }
 
-    // Initiales Laden
-    renderWishlist();
-</script>
+    function closeModal() {
+        document.getElementById('reserve-modal').classList.remove('open');
+        selectedItemId = null;
+    }
 
+    async function confirmReservation() {
+        const nameInput = document.getElementById('buyer-name-input').value.trim();
+        if (!nameInput) { alert("Bitte trage kurz deinen Namen ein."); return; }
+        const btn = document.getElementById('confirm-reserve-btn');
+        btn.disabled = true;
+        btn.textContent = "Speichert...";
+
+        reservations[selectedItemId] = nameInput;
+        await saveReservations();
+
+        btn.disabled = false;
+        btn.textContent = "Als gekauft speichern";
+        closeModal();
+        renderWishlist();
+    }
+
+    async function undoReservation(itemId) {
+        const masked = maskName(reservations[itemId]);
+        if (!confirm(`Reservierung von "${masked}" wirklich wieder aufheben?`)) return;
+        delete reservations[itemId];
+        await saveReservations();
+        renderWishlist();
+    }
+
+    function filterItems(filter, btnElement) {
+        currentFilter = filter;
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        btnElement.classList.add('active');
+        renderWishlist();
+    }
+
+    function escapeHTML(str) {
+        return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    document.getElementById('buyer-name-input').addEventListener('keypress', e => {
+        if (e.key === 'Enter') confirmReservation();
+    });
+
+    loadReservations();
+</script>
 </body>
 </html>
