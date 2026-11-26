@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meine Geburtstagswunschliste</title>
+    <style>
+        :root {
+            --bg: #f4f4f6;
+            --card-bg: #ffffff;
+            --text: #1c1c1e;
+            --text-muted: #6e6e73;
+            --accent: #0071e3;
+            --accent-hover: #005bb5;
+            --bought-bg: #e5e5ea;
+            --bought-badge: #34c759;
+            --border-radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Filter-Buttons */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            border: 1px solid #d1d1d6;
+            padding: 0.5rem 1.2rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active {
+            background: var(--text);
+            color: #fff;
+            border-color: var(--text);
+        }
+
+        /* Grid für die Karten */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+
+        .card:not(.is-bought):hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Bildbereich */
+        .card-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .card-image-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: filter 0.3s, opacity 0.3s;
+        }
+
+        /* Status-Badge "Bereits gekauft" */
+        .bought-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--bought-badge);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            box-shadow: 0 2px 8px rgba(52, 199, 89, 0.4);
+            display: none;
+            z-index: 2;
+        }
+
+        .card.is-bought .bought-badge {
+            display: block;
+        }
+
+        .card.is-bought .card-image-wrapper img {
+            filter: grayscale(100%);
+            opacity: 0.45;
+        }
+
+        .card.is-bought .card-title {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* Karteninhalt */
+        .card-body {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .card-variation {
+            display: inline-block;
+            background: #f0f0f5;
+            color: #3a3a3c;
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            align-self: flex-start;
+        }
+
+        .card-note {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+            gap: 0.75rem;
+        }
+
+        .price {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 0.55rem 1rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: background 0.2s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-disabled {
+            background: var(--bought-bg);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎂 Meine Geburtstagswunschliste</h1>
+        <p>Falls ihr noch eine Kleinigkeit sucht – hier sind ein paar Dinge, über die ich mich riesig freuen würde. Gebt mir kurz Bescheid, wenn ihr etwas besorgt habt, damit ich es hier abhaken kann!</p>
+    </header>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterItems('all', this)">Alle Wünsche</button>
+        <button class="filter-btn" onclick="filterItems('available', this)">Noch verfügbar</button>
+        <button class="filter-btn" onclick="filterItems('bought', this)">Bereits gekauft</button>
+    </div>
+
+    <div class="grid" id="wishlist-grid"></div>
+
+    <footer>
+        <p>* Einige Links sind Affiliate-/Referral-Links. Für euch ändert sich am Preis natürlich nichts.</p>
+    </footer>
+</div>
+
+<script>
+    // ==========================================
+    // HIER DEINE WÜNSCHE EINTRAGEN & VERWALTEN:
+    // ==========================================
+    const wishlist = [
+        {
+            title: "Beispiel: Sony WH-1000XM5 Kopfhörer",
+            variation: "Farbe: Schwarz", // Wenn keine Variation nötig ist, einfach "" lassen
+            price: "ca. 299 €",
+            note: "Perfekt für unterwegs und zum Zocken/Musik hören.",
+            image: "https://m.media-amazon.com/images/I/61+btxzpfDL._AC_SL1500_.jpg",
+            link: "https://amzn.to/DEIN-REFERRAL-LINK",
+            bought: false // Auf true setzen, wenn gekauft!
+        },
+        {
+            title: "Beispiel: LEGO Technic Modell",
+            variation: "Set-Nr. 42154",
+            price: "ca. 95 €",
+            note: "Für entspannte Abende im Winter.",
+            image: "https://m.media-amazon.com/images/I/81+4+5+6+7L._AC_SL1500_.jpg",
+            link: "https://amzn.to/DEIN-REFERRAL-LINK-2",
+            bought: true // Dieser Artikel wird als "Bereits gekauft" markiert
+        }
+    ];
+
+    // ==========================================
+    // LOGIK (Ab hier nichts mehr ändern nötig)
+    // ==========================================
+    const grid = document.getElementById('wishlist-grid');
+
+    function renderWishlist(filter = 'all') {
+        grid.innerHTML = '';
+
+        const filtered = wishlist.filter(item => {
+            if (filter === 'available') return !item.bought;
+            if (filter === 'bought') return item.bought;
+            return true;
+        });
+
+        filtered.forEach(item => {
+            const card = document.createElement('div');
+            card.className = `card ${item.bought ? 'is-bought' : ''}`;
+
+            const variationHTML = item.variation 
+                ? `<span class="card-variation">${item.variation}</span>` 
+                : '';
+
+            const buttonHTML = item.bought
+                ? `<span class="btn btn-disabled">Schon vergeben</span>`
+                : `<a href="${item.link}" target="_blank" rel="noopener noreferrer sponsored" class="btn btn-primary">Zum Produkt ↗</a>`;
+
+            card.innerHTML = `
+                <div class="card-image-wrapper">
+                    <span class="bought-badge">✓ Bereits gekauft</span>
+                    <img src="${item.image}" alt="${item.title}" loading="lazy">
+                </div>
+                <div class="card-body">
+                    <h2 class="card-title">${item.title}</h2>
+                    ${variationHTML}
+                    <p class="card-note">${item.note}</p>
+                    <div class="card-footer">
+                        <span class="price">${item.price}</span>
+                        <div class="actions">
+                            ${buttonHTML}
+                        </div>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function filterItems(filter, btnElement) {
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        btnElement.classList.add('active');
+        renderWishlist(filter);
+    }
+
+    // Initiales Laden
+    renderWishlist();
+</script>
+
+</body>
+</html>
